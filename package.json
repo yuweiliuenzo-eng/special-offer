@@ -8,7 +8,8 @@
     "scan": "node scripts/fetch-deals.mjs",
     "serve": "node scripts/serve.mjs",
     "ig:generate": "node scripts/generate-ig-post.mjs",
-    "ig:publish": "node scripts/publish-ig.mjs"
+    "ig:publish": "node scripts/publish-ig.mjs",
+    "ig:line": "node scripts/send-ig-line.mjs"
   },
   "engines": {
     "node": ">=20"

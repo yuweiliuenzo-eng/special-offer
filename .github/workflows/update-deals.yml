@@ -43,6 +43,16 @@ jobs:
           restore-keys: |
             steam-deals-cache-
 
+      - name: 保留最新每日 IG 輪播圖
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            public/ig/latest
+            public/ig/posted.json
+          key: steam-ig-latest-
+          restore-keys: |
+            steam-ig-latest-
+
       - name: 掃描 Steam 台灣前 500 款特價
         run: node scripts/fetch-deals.mjs
 
