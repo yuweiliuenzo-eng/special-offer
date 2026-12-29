@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-12-29T02:18:18.495Z",
+  "date": "2026/12/29",
+  "siteUrl": "https://yuweiliuenzo-eng.github.io/special-offer",
+  "slideCount": 5,
+  "slides": [
+    {
+      "file": "slide-01.jpg",
+      "localPath": "./latest/slide-01.jpg",
+      "publicUrl": "https://yuweiliuenzo-eng.github.io/special-offer/ig/latest/slide-01.jpg"
+    },
+    {
+      "file": "slide-02.jpg",
+      "localPath": "./latest/slide-02.jpg",
+      "publicUrl": "https://yuweiliuenzo-eng.github.io/special-offer/ig/latest/slide-02.jpg"
+    },
+    {
+      "file": "slide-03.jpg",
+      "localPath": "./latest/slide-03.jpg",
+      "publicUrl": "https://yuweiliuenzo-eng.github.io/special-offer/ig/latest/slide-03.jpg"
+    },
+    {
+      "file": "slide-04.jpg",
+      "localPath": "./latest/slide-04.jpg",
+      "publicUrl": "https://yuweiliuenzo-eng.github.io/special-offer/ig/latest/slide-04.jpg"
+    },
+    {
+      "file": "slide-05.jpg",
+      "localPath": "./latest/slide-05.jpg",
+      "publicUrl": "https://yuweiliuenzo-eng.github.io/special-offer/ig/latest/slide-05.jpg"
+    }
+  ],
+  "games": [
+    {
+      "appid": 990080,
+      "name": "霍格華茲的傳承",
+      "originalPrice": 1690,
+      "finalPrice": 169,
+      "discountPercent": 90,
+      "reviewPercent": 89,
+      "reviewCount": 282266,
+      "discountExpiration": 1799085600,
+      "url": "https://store.steampowered.com/app/990080/"
+    },
+    {
+      "appid": 227300,
+      "name": "Euro Truck Simulator 2",
+      "originalPrice": 455,
+      "finalPrice": 113,
+      "discountPercent": 75,
+      "reviewPercent": 97,
+      "reviewCount": 776106,
+      "discountExpiration": 1799085600,
+      "url": "https://store.steampowered.com/app/227300/"
+    },
+    {
+      "appid": 1336490,
+      "name": "風暴之城 Against the Storm",
+      "originalPrice": 599,
+      "finalPrice": 59,
+      "discountPercent": 90,
+      "reviewPercent": 94,
+      "reviewCount": 34300,
+      "discountExpiration": 1799085600,
+      "url": "https://store.steampowered.com/app/1336490/"
+    },
+    {
+      "appid": 1426210,
+      "name": "雙人成行",
+      "originalPrice": 1099,
+      "finalPrice": 219,
+      "discountPercent": 80,
+      "reviewPercent": 95,
+      "reviewCount": 225259,
+      "discountExpiration": 1799085600,
+      "url": "https://store.steampowered.com/app/1426210/"
+    }
+  ],
+  "caption": "Steam 台灣今日精選特價（2026/12/29）\n\n整理 4 款支援繁體中文、玩家好評的折扣遊戲：\n\n1. 霍格華茲的傳承\n   原價 NT$1,690 → NT$169（-90%）｜好評 89%（28.2萬 篇）｜剩 6 天 15 小時\n\n2. Euro Truck Simulator 2\n   原價 NT$455 → NT$113（-75%）｜好評 97%（77.6萬 篇）｜剩 6 天 15 小時\n\n3. 風暴之城 Against the Storm\n   原價 NT$599 → NT$59（-90%）｜好評 94%（3.4萬 篇）｜剩 6 天 15 小時\n\n4. 雙人成行\n   原價 NT$1,099 → NT$219（-80%）｜好評 95%（22.5萬 篇）｜剩 6 天 15 小時\n\n完整前 500 款即時篩選清單見主頁連結：\nhttps://yuweiliuenzo-eng.github.io/special-offer\n\n※ 實際價格與特價結束時間以 Steam 商店頁面為準。\n\n#Steam特價 #Steam折扣 #PC遊戲 #遊戲推薦 #台灣玩家 #SteamSale #特價情報"
+}
