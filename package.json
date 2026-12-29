@@ -1,0 +1,14 @@
+{
+  "name": "steam-deals-tw",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Steam 台灣特價前 500 款自動掃描器（方案 A：GitHub Actions + 靜態網站）",
+  "scripts": {
+    "scan": "node scripts/fetch-deals.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

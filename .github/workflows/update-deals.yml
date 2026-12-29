@@ -1,0 +1,56 @@
+name: Update & Deploy Steam Deals
+
+on:
+  schedule:
+    # 每小時第 05 分自動執行（涵蓋台灣時間 01:05 / 02:05 Steam 換檔）
+    - cron: '5 * * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: 檢出專案
+        uses: actions/checkout@v4
+
+      - name: 安裝 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 還原歷史低價與繁中快取
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/data/history.json
+            public/data/games-meta.json
+          key: steam-deals-cache-${{ github.run_id }}
+          restore-keys: |
+            steam-deals-cache-
+
+      - name: 掃描 Steam 台灣前 500 款特價
+        run: node scripts/fetch-deals.mjs
+
+      - name: 上傳 GitHub Pages 靜態網站
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: 發布至 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam 台灣特價掃描器 · 前 500 款熱門折扣</title>
+  <meta name="description" content="每小時自動掃描 Steam 台灣區（TWD）前 500 款熱門特價遊戲，內建倒數計時與自動隱藏過期商品、繁體中文與評價篩選。" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <div>
+          <h1 class="brand-title">Steam 台灣特價掃描器</h1>
+          <p class="brand-subtitle">自動追蹤前 500 款熱門 TWD 折扣遊戲 · 過期商品自動下架</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="切換深淺色主題" title="切換深淺色主題">
+          <span id="theme-icon" aria-hidden="true">☀️</span>
+          <span id="theme-label">淺色模式</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="status-strip">
+      <div class="container status-inner">
+        <div class="status-items">
+          <span class="status-pill status-live">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="status-updated">載入更新時間中…</span>
+          </span>
+          <span class="status-pill">
+            顯示中：<strong id="status-active-count">-</strong> 款有效特價
+          </span>
+          <span class="status-pill status-expired" id="status-expired-pill" hidden>
+            已自動隱藏 <strong id="status-expired-count">0</strong> 款過期特價
+          </span>
+          <span class="status-pill" id="status-with-exp">
+            含倒數時間：<strong>-</strong> 款
+          </span>
+        </div>
+        <p class="status-disclaimer">實際價格與結束時間以 Steam 商店頁面為準</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="filter-panel" aria-label="篩選與排序條件">
+      <div class="filter-row">
+        <div class="search-wrap">
+          <label class="sr-only" for="search-input">搜尋遊戲名稱或 AppID</label>
+          <input
+            id="search-input"
+            class="control search-input"
+            type="search"
+            placeholder="搜尋遊戲名稱或 AppID（例如：艾爾登、Cyberpunk）…"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="select-group">
+          <label class="select-label" for="price-select">價格上限</label>
+          <select id="price-select" class="control">
+            <option value="">全部價格</option>
+            <option value="150">NT$150 以下</option>
+            <option value="300">NT$300 以下</option>
+            <option value="500">NT$500 以下</option>
+            <option value="1000">NT$1,000 以下</option>
+          </select>
+        </div>
+
+        <div class="select-group">
+          <label class="select-label" for="discount-select">最低折扣</label>
+          <select id="discount-select" class="control">
+            <option value="0">全部折扣</option>
+            <option value="50">50% off 以上</option>
+            <option value="70">70% off 以上</option>
+            <option value="80">80% off 以上</option>
+            <option value="90">90% off 以上</option>
+          </select>
+        </div>
+
+        <div class="select-group">
+          <label class="select-label" for="sort-select">排序方式</label>
+          <select id="sort-select" class="control">
+            <option value="rank">熱門排序</option>
+            <option value="discount_desc">折扣幅度最高</option>
+            <option value="price_asc">價格由低到高</option>
+            <option value="review_desc">好評率最高</option>
+            <option value="reviews_count_desc">評論數最多</option>
+            <option value="expiring_asc">即將結束優先</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chip-row">
+        <button id="chip-tchinese" class="chip" type="button" aria-pressed="false">
+          <span aria-hidden="true">繁</span> 支援繁體中文
+        </button>
+        <button id="chip-positive" class="chip" type="button" aria-pressed="false">
+          <span aria-hidden="true">👍</span> 特別好評以上
+        </button>
+        <button id="chip-low" class="chip" type="button" aria-pressed="false">
+          <span aria-hidden="true">🔥</span> 追蹤新低
+        </button>
+        <button id="chip-favorites" class="chip" type="button" aria-pressed="false">
+          <span aria-hidden="true">❤</span> 只看收藏 (<span id="fav-count">0</span>)
+        </button>
+
+        <button id="reset-filters" class="reset-btn" type="button">重設篩選</button>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <p id="results-summary" class="results-summary">正在讀取最新特價清單…</p>
+      <p id="page-indicator" class="page-indicator"></p>
+    </div>
+
+    <div id="error-banner" class="error-banner" hidden>
+      <p>無法載入特價資料（<code>data/deals.json</code>）。請確認掃描腳本已執行且使用 HTTP 伺服器開啟本網頁。</p>
+    </div>
+
+    <section id="deals-grid" class="deals-grid" aria-live="polite"></section>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <div class="empty-icon" aria-hidden="true">🎮</div>
+      <h2>找不到符合條件的特價遊戲</h2>
+      <p>試試放寬價格、折扣門檻，或重設篩選條件看看其他熱門折扣。</p>
+      <button id="empty-reset-btn" class="primary-btn" type="button">重設全部篩選</button>
+    </div>
+
+    <nav id="pagination" class="pagination" aria-label="分頁導覽"></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>每小時第 05 分透過 GitHub Actions 自動更新台灣區前 500 款熱門特價 · 電腦關機照常運作</p>
+      <p class="footer-note">收藏清單與主題偏好僅儲存在您的瀏覽器本機（localStorage），無需登入帳號。</p>
+    </div>
+  </footer>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
