@@ -8,6 +8,7 @@ const MANIFEST_PATH = path.join(IG_DIR, 'latest', 'manifest.json');
 const POSTED_PATH = path.join(IG_DIR, 'posted.json');
 
 const DRY_RUN = process.argv.includes('--dry-run');
+const NOTIFY_ONLY = process.argv.includes('--notify-only');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function readJsonOrDefault(filePath, fallback) {
@@ -46,6 +47,19 @@ async function pushLine(messages, authHeader, to) {
   }
 }
 
+function buildNotifyMessage(manifest, previewUrl) {
+  const gamesList = (manifest.games || [])
+    .map((g, idx) => `${idx + 1}. ${g.name}（NT$${g.finalPrice} / -${g.discountPercent}%）`)
+    .join('\n');
+  return [
+    `今日 Steam 特價已自動發布至 IG @wodezhanghao81！（${manifest.date}）`,
+    '',
+    gamesList,
+    '',
+    `圖文預覽：${previewUrl}`,
+  ].join('\n');
+}
+
 async function main() {
   const manifest = await readJsonOrDefault(MANIFEST_PATH, null);
   if (!manifest?.slides?.length) {
@@ -59,12 +73,15 @@ async function main() {
 
   if (DRY_RUN) {
     console.log('=== DRY RUN：檢查即將推播至 LINE 的 IG 內容 ===');
-    console.log(`日期：${manifest.date}`);
-    console.log(`張數：${imageUrls.length} 張`);
-    imageUrls.forEach((u, i) => console.log(`  [${i + 1}] ${u}`));
-    console.log(`預覽頁：${previewUrl}`);
-    console.log('\n--- 文案預覽 ---');
-    console.log(manifest.caption);
+    console.log(`模式：${NOTIFY_ONLY ? 'NOTIFY_ONLY（發文完成通知）' : 'FULL（5 張圖 + 文案）'}`);
+    if (NOTIFY_ONLY) {
+      console.log(buildNotifyMessage(manifest, previewUrl));
+    } else {
+      imageUrls.forEach((u, i) => console.log(`  [${i + 1}] ${u}`));
+      console.log(`預覽頁：${previewUrl}`);
+      console.log('\n--- 文案預覽 ---');
+      console.log(manifest.caption);
+    }
     console.log('\n=== 驗證通過（尚未實際推播）===');
     return;
   }
@@ -75,6 +92,13 @@ async function main() {
     throw new Error('缺少 LINE_CHANNEL_ACCESS_TOKEN 或 LINE_USER_ID 環境變數。');
   }
   const authHeader = rawToken.toLowerCase().startsWith('bearer ') ? rawToken : `Bearer ${rawToken}`;
+
+  if (NOTIFY_ONLY) {
+    console.log('推播 IG 發布完成通知至 LINE...');
+    await pushLine([{ type: 'text', text: buildNotifyMessage(manifest, previewUrl) }], authHeader, to);
+    console.log('=== LINE 通知推播成功 ===');
+    return;
+  }
 
   console.log('確認 GitHub Pages 圖片已可存取...');
   const ready = await waitForPublicUrl(imageUrls[0]);

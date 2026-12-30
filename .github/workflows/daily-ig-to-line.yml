@@ -1,8 +1,8 @@
-name: Daily IG Carousel to LINE
+name: Daily IG Auto Publish
 
 on:
   schedule:
-    # 每天 UTC 12:00 = 台灣時間 20:00 自動產生今日精選 IG 輪播圖並推播到 LINE
+    # 每天 UTC 12:00 = 台灣時間 20:00 自動產圖並直接發布至 Instagram @wodezhanghao81
     - cron: '0 12 * * *'
   workflow_dispatch:
 
@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  generate-and-send:
+  generate-and-publish:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -68,8 +68,15 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: 推播 5 張輪播圖與文案至 LINE
+      - name: 自動發布輪播圖至 Instagram @wodezhanghao81
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: node scripts/publish-ig.mjs
+
+      - name: 推播發布成功通知至 LINE
+        if: success()
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
-        run: node scripts/send-ig-line.mjs
+        run: node scripts/send-ig-line.mjs --notify-only
